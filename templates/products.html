@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl mb-4">Products</h1>
+
+<table class="w-full bg-gray-800">
+
+<tr class="bg-gray-700">
+    <th>Name</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Description</th>
+</tr>
+
+{% for p in products %}
+<tr class="text-center border-t border-gray-700">
+    <td>{{ p.name }}</td>
+    <td>{{ p.quantity }}</td>
+    <td>${{ "%.2f"|format(p.price) }}</td>
+    <td>{{ p.description or '-' }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

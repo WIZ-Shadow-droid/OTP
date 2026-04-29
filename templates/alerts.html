@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Alerts</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        .alert { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .low-stock { background: #fff3cd; border-left: 4px solid #ffc107; }
+        .out-of-stock { background: #f8d7da; border-left: 4px solid #dc3545; }
+        .resolved { background: #d4edda; border-left: 4px solid #28a745; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Alerts</h1>
+        <h2>Active</h2>
+        {% for alert in alerts %}
+        <div class="alert {% if alert.alert_type == 'LOW_STOCK' %}low-stock{% else %}out-of-stock{% endif %}">
+            {{ alert.message }} <a href="/stock/alert/resolve/{{ alert.id }}">[Resolve]</a>
+        </div>
+        {% endfor %}
+        <a href="/dashboard" class="back-link">← Back</a>
+    </div>
+</body>
+</html>

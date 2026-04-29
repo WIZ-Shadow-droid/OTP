@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Alerts - Inventory System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 30px; }
+        .alert-card { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .alert-card.out-of-stock { background: #f8d7da; border-left-color: #dc3545; }
+        .alert-card.resolved { background: #d4edda; border-left-color: #28a745; opacity: 0.8; }
+        .alert-message { flex: 1; }
+        .alert-time { font-size: 12px; color: #666; margin-top: 5px; }
+        .resolve-btn { background: #28a745; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px; }
+        .resolve-btn:hover { background: #218838; }
+        .section-title { margin: 30px 0 20px; color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .back-link { display: inline-block; margin-top: 30px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ Stock Alerts</h1>
+        
+        <h2 class="section-title">Active Alerts</h2>
+        {% if alerts %}
+            {% for alert in alerts %}
+            <div class="alert-card {% if alert.alert_type == 'OUT_OF_STOCK' %}out-of-stock{% endif %}">
+                <div class="alert-message">
+                    <strong>{% if alert.alert_type == 'OUT_OF_STOCK' %}🔴 OUT OF STOCK{% else %}⚠️ LOW STOCK{% endif %}</strong>
+                    <div>{{ alert.message }}</div>
+                    <div class="alert-time">{{ alert.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+                </div>
+                <a href="/stock/alert/resolve/{{ alert.id }}" class="resolve-btn">Resolve</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: #28a745; padding: 20px;">✅ No active alerts! All stock levels are good.</p>
+        {% endif %}
+        
+        <h2 class="section-title">Resolved Alerts History</h2>
+        {% if resolved_alerts %}
+            {% for alert in resolved_alerts %}
+            <div class="alert-card resolved">
+                <div class="alert-message">
+                    <strong>{{ alert.alert_type }}</strong>
+                    <div>{{ alert.message }}</div>
+                    <div class="alert-time">
+                        Created: {{ alert.created_at.strftime('%Y-%m-%d %H:%M:%S') }} | 
+                        Resolved: {{ alert.resolved_at.strftime('%Y-%m-%d %H:%M:%S') if alert.resolved_at else 'N/A' }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: #666; padding: 20px;">No resolved alerts yet.</p>
+        {% endif %}
+        
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

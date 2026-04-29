@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restock Inventory</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        select, input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        button { background: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; text-decoration: none; }
+        .low-stock-warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Restock Inventory</h1>
+        
+        {% if products %}
+        <div class="low-stock-warning">
+            <strong>⚠️ Low Stock Items:</strong>
+            {% for product in products %}
+            <div>• {{ product.name }}: Only {{ product.quantity }} units left (Threshold: {{ product.low_threshold }})</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <form method="POST">
+            <div class="form-group">
+                <label>Select Product to Restock:</label>
+                <select name="product_id" required>
+                    <option value="">-- Select Product --</option>
+                    {% for product in products %}
+                    <option value="{{ product.id }}">{{ product.name }} (Current: {{ product.quantity }} / Threshold: {{ product.low_threshold }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Quantity to Restock:</label>
+                <input type="number" name="quantity" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Supplier Name:</label>
+                <input type="text" name="supplier" placeholder="e.g., ABC Distributors">
+            </div>
+            
+            <div class="form-group">
+                <label>Purchase Price per Unit ($):</label>
+                <input type="number" name="purchase_price" step="0.01" placeholder="0.00">
+            </div>
+            
+            <button type="submit">Process Restock</button>
+        </form>
+        
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Transactions</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #667eea; color: white; }
+        .badge-in { background: #d4edda; color: #155724; padding: 4px 8px; border-radius: 4px; }
+        .badge-out { background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; }
+        .badge-restock { background: #d1ecf1; color: #0c5460; padding: 4px 8px; border-radius: 4px; }
+        .back-link { display: inline-block; margin-top: 20px; color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Transaction History</h1>
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Previous</th><th>New</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ t.product.name }}</td>
+                    <td><span class="badge-{{ t.transaction_type|lower }}">{{ t.transaction_type }}</span></td>
+                    <td>{{ t.quantity }}</td>
+                    <td>{{ t.previous_quantity }}</td>
+                    <td>{{ t.new_quantity }}</td>
+                    <td>{{ t.reason or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/dashboard" class="back-link">← Back</a>
+    </div>
+</body>
+</html>

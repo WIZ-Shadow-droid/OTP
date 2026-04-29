@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Stock OUT</title>
+<style>
+body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+.container { max-width: 600px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; }
+h1 { color: #1a1a2e; }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: bold; }
+select, input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+button { background: #dc3545; color: white; padding: 12px; border: none; border-radius: 5px; width: 100%; cursor: pointer; }
+.alert { padding: 12px; margin-bottom: 20px; border-radius: 5px; }
+.alert-success { background: #d4edda; color: #155724; }
+.alert-error { background: #f8d7da; color: #721c24; }
+.back-link { display: inline-block; margin-top: 20px; color: #1a1a2e; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📤 Stock OUT</h1>
+<p>{{ datetime.now().strftime('%Y-%m-%d %H:%M:%S') if datetime else '' }}</p>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+<form method="POST">
+<div class="form-group">
+<label>Product:</label>
+<select name="product_id" required>
+<option value="">-- Select --</option>
+{% for product in products %}
+<option value="{{ product.id }}">{{ product.name }} (Available: {{ product.quantity }})</option>
+{% endfor %}
+</select>
+</div>
+<div class="form-group">
+<label>Quantity:</label>
+<input type="number" name="quantity" min="1" required>
+</div>
+<div class="form-group">
+<label>Reason:</label>
+<textarea name="reason" rows="3"></textarea>
+</div>
+<button type="submit">Remove Stock OUT</button>
+</form>
+<a href="/stockman/dashboard" class="back-link">← Back</a>
+</div>
+</body>
+</html>
